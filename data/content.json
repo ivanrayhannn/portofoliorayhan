@@ -1,0 +1,131 @@
+{
+  "settings": {
+    "siteTitle": "Ivan Rayhan — Portfolio",
+    "heroHeadline": "Ivan Rayhan",
+    "heroSubheadline": "Software Engineer yang fokus membangun sistem operasional enterprise — Warehouse Management & Supply Chain / Procurement — dari analisis proses bisnis hingga produksi."
+  },
+  "profile": {
+    "name": "Ivan Rayhan",
+    "title": "Software Engineer — Enterprise Systems",
+    "tagline": "Merancang & membangun sistem digital untuk operasional gudang dan rantai pasok, dari business process hingga kode produksi.",
+    "location": "Indonesia",
+    "email": "ivanrayhanravan@gmail.com",
+    "phone": "+62 8xx-xxxx-xxxx",
+    "linkedin": "https://www.linkedin.com/in/",
+    "github": "https://github.com/ivanrayhannn",
+    "summary": "Saya adalah software engineer dengan minat khusus pada sistem enterprise operasional — Warehouse Management System dan Supply Chain / Procurement System. Saya terbiasa bekerja dari tahap analisis proses bisnis, perancangan ERD & arsitektur, hingga implementasi dan pengujian bersama pengguna akhir (UAT). Konten resume ini adalah contoh — silakan perbarui melalui Admin Panel agar sesuai dengan pengalaman Anda yang sebenarnya.",
+    "skills": [
+      "TypeScript / JavaScript",
+      "Next.js & React",
+      "Node.js / REST API",
+      "PostgreSQL & Database Design",
+      "ERD & System Design",
+      "Business Process Analysis",
+      "Docker & CI/CD",
+      "Agile / Scrum",
+      "UAT & Quality Assurance"
+    ],
+    "experience": [
+      {
+        "id": "exp-1",
+        "company": "Nama Perusahaan",
+        "role": "Software Engineer",
+        "startDate": "2023",
+        "endDate": "Sekarang",
+        "location": "Indonesia",
+        "bullets": [
+          "Merancang dan membangun modul inti Warehouse Management System, termasuk inventory tracking dan pick-list optimization.",
+          "Berkolaborasi dengan tim operasional untuk memetakan business process flow dan menerjemahkannya ke desain sistem.",
+          "Memimpin sesi UAT bersama pengguna akhir untuk memastikan sistem sesuai kebutuhan lapangan."
+        ]
+      },
+      {
+        "id": "exp-2",
+        "company": "Nama Perusahaan Sebelumnya",
+        "role": "Junior Software Engineer",
+        "startDate": "2021",
+        "endDate": "2023",
+        "location": "Indonesia",
+        "bullets": [
+          "Mengembangkan fitur backend untuk sistem procurement internal.",
+          "Menulis dokumentasi teknis dan ERD untuk modul yang dikembangkan."
+        ]
+      }
+    ],
+    "education": [
+      {
+        "id": "edu-1",
+        "school": "Nama Universitas",
+        "degree": "S1 Teknik Informatika / Sistem Informasi",
+        "period": "2017 — 2021",
+        "description": "Fokus studi pada rekayasa perangkat lunak dan sistem basis data."
+      }
+    ],
+    "certifications": [],
+    "resumeUrl": ""
+  },
+  "caseStudies": [
+    {
+      "id": "cs-wms",
+      "slug": "warehouse-management-system",
+      "title": "Warehouse Management System (WMS)",
+      "subtitle": "Sistem manajemen gudang end-to-end untuk operasional inbound, inventory, dan outbound",
+      "category": "Enterprise System",
+      "role": "Full-Stack Developer / System Analyst",
+      "duration": "6 bulan",
+      "tools": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "Redis",
+        "Docker",
+        "REST API",
+        "Barcode Scanning"
+      ],
+      "order": 1,
+      "published": true,
+      "overview": "Perusahaan retail dan distribusi menghadapi tantangan operasional gudang yang masih dikerjakan manual: pencatatan stok di spreadsheet, proses picking yang lambat, dan selisih stok fisik vs sistem yang tinggi. Tidak ada visibilitas real-time terhadap posisi barang di rak (bin location), sehingga waktu pencarian barang lama dan rawan human error.\n\n**Tujuan proyek** adalah membangun Warehouse Management System (WMS) yang mendigitalisasi seluruh proses operasional gudang — mulai dari penerimaan barang (inbound), penyimpanan (putaway), pengelolaan stok (inventory), hingga pengambilan dan pengiriman barang (outbound) — dengan dukungan barcode scanning dan pelaporan real-time.\n\n**Hasil yang ditargetkan/dicapai:**\n- Akurasi stok meningkat dari ~92% menjadi 99%+ setelah proses cycle count digital diterapkan\n- Waktu picking per order berkurang signifikan berkat sistem pick-list terarah (wave picking)\n- Visibilitas stok real-time lintas gudang, mengurangi kasus stok kosong (stockout) maupun kelebihan stok (overstock)\n- Proses inbound-to-putaway terdokumentasi penuh dengan audit trail per pergerakan barang\n\n> Catatan: angka-angka di atas adalah contoh target/hasil studi kasus — silakan sesuaikan dengan data aktual proyek Anda melalui Admin Panel.",
+      "businessProcessFlow": {
+        "description": "Alur proses bisnis WMS dibagi menjadi tiga fase utama: **Inbound** (penerimaan barang dari supplier), **Inventory Management** (pengelolaan stok di dalam gudang), dan **Outbound** (pemrosesan pesanan hingga pengiriman). Setiap perpindahan barang dicatat sebagai stock movement untuk menjaga traceability penuh.\n\n1. **Inbound** — Barang datang dari supplier berdasarkan Purchase Order, dilakukan pengecekan kualitas & kuantitas (QC), lalu barang yang lolos QC di-putaway ke lokasi rak (bin) tertentu.\n2. **Inventory Management** — Sistem mencatat stok per lokasi, mendukung cycle count berkala, dan memberi notifikasi otomatis saat stok mendekati batas minimum (reorder point).\n3. **Outbound** — Sales order masuk memicu pembuatan pick list yang dioptimalkan berdasarkan rute rak (untuk efisiensi picking), dilanjutkan proses packing, lalu serah terima ke kurir/ekspedisi.",
+        "mermaid": "flowchart LR\n    subgraph INBOUND[\"Inbound\"]\n        A[Purchase Order Diterima] --> B[Barang Datang dari Supplier]\n        B --> C{QC: Cek Kualitas & Kuantitas}\n        C -- Lolos --> D[Putaway ke Lokasi Rak]\n        C -- Reject --> E[Retur ke Supplier]\n    end\n    subgraph INVENTORY[\"Inventory Management\"]\n        D --> F[Update Stok per Lokasi]\n        F --> G[Cycle Count Berkala]\n        F --> H{Stok < Reorder Point?}\n        H -- Ya --> I[Notifikasi Purchasing]\n    end\n    subgraph OUTBOUND[\"Outbound\"]\n        J[Sales / Outbound Order] --> K[Generate Pick List]\n        F --> K\n        K --> L[Picking oleh Staf Gudang]\n        L --> M[Packing]\n        M --> N[Serah Terima ke Kurir]\n        N --> O[Update Stok Terkirim]\n    end"
+      },
+      "erd": {
+        "description": "Struktur data WMS berpusat pada entitas **Product**, **Location** (rak/bin di gudang), dan **InventoryStock** yang menjadi penghubung keduanya (berapa banyak produk X ada di lokasi Y). Setiap pergerakan barang — baik masuk (inbound), perpindahan internal, maupun keluar (outbound) — dicatat pada tabel **StockMovement** untuk menjaga jejak audit penuh.\n\nEntitas pendukung lain: **Supplier** & **PurchaseOrder** (untuk sisi inbound), **OutboundOrder** & **PickList** (untuk sisi outbound), serta **Warehouse** sebagai induk dari seluruh lokasi rak.",
+        "mermaid": "erDiagram\n    WAREHOUSE ||--o{ LOCATION : contains\n    LOCATION ||--o{ INVENTORY_STOCK : holds\n    PRODUCT ||--o{ INVENTORY_STOCK : \"stocked as\"\n    SUPPLIER ||--o{ PURCHASE_ORDER : issues\n    PURCHASE_ORDER ||--o{ PO_ITEM : contains\n    PRODUCT ||--o{ PO_ITEM : references\n    PURCHASE_ORDER ||--o{ GOODS_RECEIPT : \"received via\"\n    GOODS_RECEIPT ||--o{ STOCK_MOVEMENT : creates\n    OUTBOUND_ORDER ||--o{ ORDER_ITEM : contains\n    PRODUCT ||--o{ ORDER_ITEM : references\n    OUTBOUND_ORDER ||--o{ PICK_LIST : generates\n    PICK_LIST ||--o{ PICK_LIST_ITEM : contains\n    LOCATION ||--o{ PICK_LIST_ITEM : \"picked from\"\n    PICK_LIST ||--o{ STOCK_MOVEMENT : creates\n    USER ||--o{ STOCK_MOVEMENT : performs\n\n    PRODUCT {\n        uuid id PK\n        string sku\n        string name\n        string uom\n        int reorder_point\n    }\n    WAREHOUSE {\n        uuid id PK\n        string name\n        string address\n    }\n    LOCATION {\n        uuid id PK\n        uuid warehouse_id FK\n        string bin_code\n        string zone\n    }\n    INVENTORY_STOCK {\n        uuid id PK\n        uuid product_id FK\n        uuid location_id FK\n        int quantity\n        datetime updated_at\n    }\n    SUPPLIER {\n        uuid id PK\n        string name\n        string contact\n    }\n    PURCHASE_ORDER {\n        uuid id PK\n        uuid supplier_id FK\n        string status\n        date order_date\n    }\n    GOODS_RECEIPT {\n        uuid id PK\n        uuid po_id FK\n        date received_date\n        string qc_status\n    }\n    OUTBOUND_ORDER {\n        uuid id PK\n        string customer_ref\n        string status\n    }\n    PICK_LIST {\n        uuid id PK\n        uuid outbound_order_id FK\n        string status\n        uuid assigned_to FK\n    }\n    STOCK_MOVEMENT {\n        uuid id PK\n        uuid product_id FK\n        uuid location_id FK\n        string movement_type\n        int quantity\n        datetime created_at\n    }\n    USER {\n        uuid id PK\n        string name\n        string role\n    }"
+      },
+      "technicalDocumentation": "## Arsitektur Sistem\n\nWMS dibangun dengan arsitektur **3-tier**:\n\n1. **Presentation Layer** — Web app (Next.js/React) untuk staf admin & supervisor, serta tampilan mobile-friendly untuk staf gudang yang menggunakan handheld scanner.\n2. **Application Layer** — REST API (Node.js) yang menangani business logic: validasi stok, alokasi lokasi, generate pick list, dan approval flow.\n3. **Data Layer** — PostgreSQL sebagai sumber data utama (transactional), dengan Redis untuk caching data stok yang sering diakses dan sebagai message queue ringan untuk event pergerakan stok.\n\n## Modul Utama\n\n- **Inbound Module** — Penerimaan PO, QC checklist digital, putaway suggestion (menyarankan lokasi rak optimal berdasarkan zona & kapasitas).\n- **Inventory Module** — Real-time stock ledger, cycle count, stock adjustment dengan approval, reorder point alert.\n- **Outbound Module** — Order picking (wave picking & batch picking), packing, integrasi label pengiriman.\n- **Reporting Module** — Dashboard KPI: stock accuracy, order fulfillment time, throughput per zona gudang.\n\n## Integrasi\n\n- **Barcode/QR scanning** untuk setiap transaksi fisik (receiving, putaway, picking, packing) guna meminimalkan human error input manual.\n- **Webhook/REST API** untuk integrasi dua arah dengan sistem ERP/akuntansi (sinkronisasi stok & PO).\n\n## Keamanan & Kontrol Akses\n\n- Role-Based Access Control (RBAC): Admin, Supervisor Gudang, Staf Inbound, Staf Outbound — masing-masing dengan hak akses berbeda.\n- Audit log untuk setiap perubahan stok (siapa, kapan, jenis pergerakan).\n\n## Deployment\n\n- Containerized dengan **Docker**, deployment otomatis via CI/CD pipeline.\n- Environment terpisah untuk staging (UAT) dan production.",
+      "userTesting": "## Pendekatan Pengujian\n\nPengujian dilakukan berlapis: **Unit Testing** & **Integration Testing** oleh tim development, dilanjutkan **User Acceptance Testing (UAT)** bersama staf gudang aktual (bukan hanya tim internal) untuk memastikan alur kerja sesuai kondisi lapangan.\n\n## Skenario UAT Utama\n\n| Skenario | Persona | Kriteria Sukses |\n| --- | --- | --- |\n| Terima barang dari PO dengan kuantitas tidak sesuai | Staf Inbound | Sistem memunculkan warning dan mencatat selisih untuk approval supervisor |\n| Cycle count menemukan selisih stok | Supervisor Gudang | Penyesuaian stok tercatat dengan alasan & approval, riwayat tetap terlihat |\n| Pick list untuk order dengan multi-lokasi | Staf Outbound | Rute picking terurut efisien, tidak ada bolak-balik zona |\n| Scan barcode produk yang tidak terdaftar | Staf Inbound/Outbound | Sistem menolak dengan pesan jelas, tidak membuat data korup |\n| Akses fitur admin oleh role staf biasa | Staf Outbound | Akses ditolak (403), tidak ada kebocoran data |\n\n## Proses & Temuan\n\n- UAT dilakukan selama 2 minggu dengan sesi shadowing langsung di gudang.\n- Bug & feedback dikumpulkan lewat tracker (prioritas: Blocker / Major / Minor).\n- Iterasi cepat: bug *Blocker* & *Major* diperbaiki dalam 24–48 jam sebelum sesi UAT berikutnya.\n- Hasil akhir: tingkat penerimaan pengguna tinggi, keluhan utama sebelum perbaikan adalah kecepatan input pada perangkat scanner — diselesaikan dengan optimasi UI untuk layar kecil.",
+      "developmentProcess": "## Metodologi\n\nProyek dikerjakan dengan **Agile Scrum**, sprint 2 minggu, melibatkan stakeholder operasional gudang di setiap sprint review agar solusi tetap selaras dengan kebutuhan lapangan.\n\n## Tahapan\n\n1. **Discovery & Requirement Gathering** (2 minggu) — Wawancara staf gudang & supervisor, observasi langsung proses eksisting, identifikasi pain point.\n2. **System Design** (2 minggu) — Perancangan ERD, business process flow, wireframe UI, dan penentuan tech stack.\n3. **Sprint Development** (12 minggu / 6 sprint):\n   - Sprint 1–2: Modul Inbound & master data (produk, lokasi, supplier)\n   - Sprint 3–4: Modul Inventory (stock ledger, cycle count, alert)\n   - Sprint 5–6: Modul Outbound (pick list, packing, reporting)\n4. **Internal QA** (1 minggu) — Regression testing & bug fixing sebelum UAT.\n5. **UAT & Iterasi** (2 minggu) — Pengujian bersama pengguna asli, perbaikan berdasarkan feedback.\n6. **Deployment & Training** (1 minggu) — Rilis ke production, pelatihan staf gudang, penyiapan dokumentasi SOP.\n7. **Post-Launch Support** — Monitoring stabilitas sistem & quick-fix selama masa stabilisasi (hypercare) 1 bulan pertama."
+    },
+    {
+      "id": "cs-scm",
+      "slug": "supply-chain-procurement-system",
+      "title": "Supply Chain Management System — Procurement",
+      "subtitle": "Platform digital untuk proses pengadaan dari purchase request hingga pembayaran vendor",
+      "category": "Enterprise System",
+      "role": "Full-Stack Developer / Business Analyst",
+      "duration": "5 bulan",
+      "tools": [
+        "Next.js",
+        "Node.js",
+        "PostgreSQL",
+        "Workflow / Approval Engine",
+        "REST API"
+      ],
+      "order": 2,
+      "published": true,
+      "overview": "Proses pengadaan (procurement) sebelumnya dijalankan manual melalui email dan dokumen fisik: Purchase Request (PR) dikirim via email, approval memakan waktu berhari-hari karena harus dikejar manual, dan tidak ada visibilitas status PO bagi requester maupun finance. Proses pencocokan invoice dengan PO dan tanda terima barang (3-way matching) juga dilakukan manual sehingga rawan kesalahan pembayaran.\n\n**Tujuan proyek** adalah membangun platform Supply Chain Management System yang berfokus pada modul **Procurement**, mendigitalisasi seluruh siklus dari Purchase Request hingga pembayaran vendor, lengkap dengan approval matrix berjenjang, manajemen vendor, dan 3-way matching otomatis.\n\n**Hasil yang ditargetkan/dicapai:**\n- Waktu siklus approval PR-PO berkurang drastis berkat approval matrix otomatis (notifikasi & eskalasi)\n- Visibilitas penuh status pengadaan secara real-time bagi requester, approver, dan finance\n- Pengurangan selisih pembayaran vendor lewat proses 3-way matching (PO vs Goods Receipt vs Invoice) otomatis\n- Data vendor & histori transaksi terpusat untuk mendukung evaluasi vendor\n\n> Catatan: angka-angka di atas adalah contoh target/hasil studi kasus — silakan sesuaikan dengan data aktual proyek Anda melalui Admin Panel.",
+      "businessProcessFlow": {
+        "description": "Proses procurement mengikuti alur standar **Purchase-to-Pay (P2P)**, mulai dari permintaan barang/jasa internal hingga pembayaran ke vendor, dengan kontrol approval berlapis sesuai nilai transaksi (approval matrix).\n\n1. **Purchase Request (PR)** — Departemen mengajukan kebutuhan barang/jasa, dilengkapi estimasi anggaran.\n2. **Approval PR** — Disetujui berjenjang sesuai approval matrix (nilai transaksi menentukan level approver).\n3. **RFQ & Vendor Quotation** — Untuk item di atas nilai tertentu, tim purchasing mengirim Request for Quotation ke beberapa vendor dan membandingkan penawaran.\n4. **Purchase Order (PO)** — PO diterbitkan ke vendor terpilih berdasarkan PR yang disetujui.\n5. **Goods Receipt (GR)** — Barang/jasa diterima dan dicatat, termasuk kondisi & kuantitas.\n6. **3-Way Matching** — Sistem mencocokkan PO, Goods Receipt, dan Invoice vendor secara otomatis sebelum invoice disetujui untuk dibayar.\n7. **Payment** — Finance memproses pembayaran ke vendor setelah invoice lolos matching.",
+        "mermaid": "flowchart TD\n    A[Purchase Request Dibuat] --> B{Approval Matrix}\n    B -- Disetujui --> C[RFQ ke Vendor]\n    B -- Ditolak --> Z[PR Dikembalikan ke Requester]\n    C --> D[Bandingkan Vendor Quotation]\n    D --> E[Purchase Order Diterbitkan]\n    E --> F[Barang/Jasa Diterima - Goods Receipt]\n    F --> G[Invoice Vendor Masuk]\n    G --> H{3-Way Matching: PO vs GR vs Invoice}\n    H -- Cocok --> I[Invoice Disetujui untuk Bayar]\n    H -- Tidak Cocok --> J[Eskalasi ke Finance/Purchasing]\n    I --> K[Payment ke Vendor]\n    J --> H"
+      },
+      "erd": {
+        "description": "Model data berpusat pada siklus **PR → PO → GR → Invoice → Payment**. Setiap Purchase Request memiliki satu atau lebih item (PRItem), yang setelah disetujui dapat menjadi acuan pembuatan Purchase Order ke Vendor tertentu. **ApprovalMatrix** mendefinisikan level approver berdasarkan departemen dan ambang nilai transaksi, sedangkan **ApprovalLog** mencatat histori keputusan setiap tahap approval untuk keperluan audit.",
+        "mermaid": "erDiagram\n    DEPARTMENT ||--o{ PURCHASE_REQUEST : creates\n    USER ||--o{ PURCHASE_REQUEST : submits\n    PURCHASE_REQUEST ||--o{ PR_ITEM : contains\n    PURCHASE_REQUEST ||--o{ APPROVAL_LOG : \"tracked by\"\n    APPROVAL_MATRIX ||--o{ APPROVAL_LOG : governs\n    PURCHASE_REQUEST ||--o{ RFQ : triggers\n    RFQ ||--o{ VENDOR_QUOTATION : receives\n    VENDOR ||--o{ VENDOR_QUOTATION : submits\n    VENDOR ||--o{ PURCHASE_ORDER : \"issued to\"\n    PURCHASE_REQUEST ||--o{ PURCHASE_ORDER : \"converted to\"\n    PURCHASE_ORDER ||--o{ PO_ITEM : contains\n    PURCHASE_ORDER ||--o{ GOODS_RECEIPT : \"fulfilled by\"\n    GOODS_RECEIPT ||--o{ GR_ITEM : contains\n    VENDOR ||--o{ INVOICE : sends\n    PURCHASE_ORDER ||--o{ INVOICE : references\n    INVOICE ||--o{ PAYMENT : \"settled by\"\n\n    PURCHASE_REQUEST {\n        uuid id PK\n        uuid department_id FK\n        uuid requester_id FK\n        string status\n        date request_date\n        decimal estimated_total\n    }\n    PR_ITEM {\n        uuid id PK\n        uuid pr_id FK\n        string item_name\n        int quantity\n        decimal estimated_price\n    }\n    APPROVAL_MATRIX {\n        uuid id PK\n        uuid department_id FK\n        decimal min_amount\n        decimal max_amount\n        string approver_role\n    }\n    APPROVAL_LOG {\n        uuid id PK\n        uuid pr_id FK\n        uuid approver_id FK\n        string decision\n        datetime decided_at\n    }\n    VENDOR {\n        uuid id PK\n        string name\n        string category\n        string rating\n    }\n    RFQ {\n        uuid id PK\n        uuid pr_id FK\n        date deadline\n    }\n    VENDOR_QUOTATION {\n        uuid id PK\n        uuid rfq_id FK\n        uuid vendor_id FK\n        decimal quoted_price\n        int lead_time_days\n    }\n    PURCHASE_ORDER {\n        uuid id PK\n        uuid pr_id FK\n        uuid vendor_id FK\n        string status\n        decimal total_amount\n    }\n    PO_ITEM {\n        uuid id PK\n        uuid po_id FK\n        string item_name\n        int quantity\n        decimal unit_price\n    }\n    GOODS_RECEIPT {\n        uuid id PK\n        uuid po_id FK\n        date received_date\n    }\n    GR_ITEM {\n        uuid id PK\n        uuid gr_id FK\n        string item_name\n        int quantity_received\n    }\n    INVOICE {\n        uuid id PK\n        uuid po_id FK\n        uuid vendor_id FK\n        decimal amount\n        string match_status\n    }\n    PAYMENT {\n        uuid id PK\n        uuid invoice_id FK\n        date paid_date\n        decimal amount_paid\n    }"
+      },
+      "technicalDocumentation": "## Arsitektur Sistem\n\nSama seperti WMS, sistem ini menggunakan arsitektur **3-tier** dengan penekanan tambahan pada **workflow/approval engine**:\n\n1. **Presentation Layer** — Web app untuk requester, approver, tim purchasing, dan finance, dengan notifikasi in-app & email.\n2. **Application Layer** — REST API menangani business logic termasuk **approval matrix engine** (menentukan approver berjenjang secara dinamis berdasarkan departemen & nilai transaksi) dan **3-way matching engine**.\n3. **Data Layer** — PostgreSQL untuk data transaksional, dengan audit trail penuh pada tabel approval dan matching.\n\n## Modul Utama\n\n- **Requisition Module** — Pembuatan & tracking Purchase Request, termasuk lampiran dokumen pendukung.\n- **Approval Engine** — Konfigurasi matrix approval per departemen/nilai transaksi, auto-escalation jika approver tidak merespons dalam SLA tertentu.\n- **Sourcing Module** — RFQ, perbandingan vendor quotation, dan penerbitan PO.\n- **Receiving Module** — Pencatatan Goods Receipt terhadap PO, termasuk partial receipt.\n- **Finance Module** — 3-way matching otomatis (PO vs GR vs Invoice) dan tracking status pembayaran.\n- **Vendor Management** — Master data vendor, histori transaksi, dan rating performa vendor.\n\n## Desain Approval Matrix\n\nApproval matrix disimpan sebagai data konfigurasi (bukan hard-coded), memungkinkan admin mengatur ambang nilai & jumlah level approval tanpa perubahan kode — penting karena kebijakan approval sering berubah mengikuti kebijakan perusahaan.\n\n## Keamanan & Audit\n\n- RBAC per role: Requester, Approver, Purchasing, Finance, Admin.\n- Setiap keputusan approval & perubahan status PO/Invoice tercatat immutable di log audit untuk kebutuhan kepatuhan (compliance).\n\n## Deployment\n\n- Docker container, CI/CD otomatis, environment staging terpisah untuk UAT approval flow sebelum go-live.",
+      "userTesting": "## Pendekatan Pengujian\n\nSelain unit & integration testing, fokus UAT adalah memvalidasi **alur approval lintas departemen** — bagian paling kompleks dan paling sensitif terhadap kesalahan bisnis.\n\n## Skenario UAT Utama\n\n| Skenario | Persona | Kriteria Sukses |\n| --- | --- | --- |\n| PR dengan nilai di atas ambang tertinggi | Requester & Approver Level 3 | Approval otomatis ter-eskalasi ke level yang tepat |\n| Approver tidak merespons dalam SLA | Admin/System | Sistem melakukan auto-escalation ke approver pengganti/atasan |\n| Invoice tidak cocok dengan PO/GR | Finance | Sistem menahan pembayaran & memberi notifikasi selisih secara jelas |\n| Penerimaan barang sebagian (partial receipt) | Staf Penerima | PO tetap \"open\" untuk sisa kuantitas, status akurat |\n| Vendor baru diajukan tanpa data lengkap | Tim Purchasing | Validasi form mencegah data vendor tidak lengkap tersimpan |\n\n## Proses & Temuan\n\n- UAT melibatkan perwakilan tiap departemen (requester), tim purchasing, dan finance secara bersamaan untuk mensimulasikan alur lintas fungsi end-to-end.\n- Feedback dikumpulkan via tracker dengan kategori: *Proses Bisnis Tidak Sesuai*, *Bug Teknis*, *Usability*.\n- Temuan terbesar pada awal UAT: kebutuhan notifikasi yang lebih proaktif (bukan hanya di dashboard, tapi juga email/WhatsApp) — ditindaklanjuti dengan penambahan notifikasi multi-channel.\n- Setelah 2 siklus iterasi, seluruh skenario kritikal UAT dinyatakan *pass* oleh perwakilan tiap departemen.",
+      "developmentProcess": "## Metodologi\n\nMenggunakan **Agile Scrum** dengan penekanan ekstra pada tahap discovery karena kompleksitas proses bisnis lintas departemen (requester, purchasing, finance).\n\n## Tahapan\n\n1. **Discovery & Business Process Mapping** (3 minggu) — Workshop dengan tim purchasing, finance, dan perwakilan departemen untuk memetakan proses eksisting & kebijakan approval yang berlaku.\n2. **System Design** (2 minggu) — Perancangan ERD, business process flow (P2P cycle), desain approval matrix, dan wireframe.\n3. **Sprint Development** (10 minggu / 5 sprint):\n   - Sprint 1–2: Modul Requisition & Approval Engine\n   - Sprint 3: Modul Sourcing (RFQ & Vendor Quotation)\n   - Sprint 4: Modul Receiving & Vendor Management\n   - Sprint 5: Modul Finance (3-way matching & payment tracking)\n4. **Internal QA** (1 minggu) — Pengujian alur approval end-to-end secara internal.\n5. **UAT Lintas Departemen & Iterasi** (2 minggu).\n6. **Deployment & Change Management** (2 minggu) — Rilis bertahap (pilot di 1 departemen sebelum rollout penuh), sosialisasi kebijakan approval baru ke seluruh perusahaan.\n7. **Post-Launch Support** — Monitoring approval SLA & penyesuaian approval matrix berdasarkan data penggunaan aktual."
+    }
+  ]
+}
