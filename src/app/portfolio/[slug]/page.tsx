@@ -43,24 +43,34 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
             >
               <ArrowLeft size={14} /> Semua studi kasus
             </Link>
-            <p className="mb-3 font-mono text-sm text-accent">{cs.category}</p>
-            <h1 className="max-w-3xl text-balance text-3xl font-semibold tracking-tight text-paper md:text-5xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+              {cs.category}
+            </p>
+            <h1 className="max-w-3xl text-balance text-3xl font-bold tracking-tight text-paper md:text-5xl">
               {cs.title}
             </h1>
-            <p className="mt-4 max-w-2xl text-paper-dim">{cs.subtitle}</p>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-paper-dim">
+              {cs.subtitle}
+            </p>
 
             <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-line pt-8 text-sm md:grid-cols-4">
               <div>
-                <dt className="text-paper-dim">Peran</dt>
-                <dd className="mt-1 font-medium text-paper">{cs.role}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-paper-dim/70">
+                  Peran
+                </dt>
+                <dd className="mt-1.5 font-medium text-paper">{cs.role}</dd>
               </div>
               <div>
-                <dt className="text-paper-dim">Durasi</dt>
-                <dd className="mt-1 font-medium text-paper">{cs.duration}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-paper-dim/70">
+                  Durasi
+                </dt>
+                <dd className="mt-1.5 font-medium text-paper">{cs.duration}</dd>
               </div>
               <div className="col-span-2">
-                <dt className="text-paper-dim">Tools & Stack</dt>
-                <dd className="mt-1 font-medium text-paper">{cs.tools.join(", ")}</dd>
+                <dt className="text-xs font-semibold uppercase tracking-wide text-paper-dim/70">
+                  Tools & Stack
+                </dt>
+                <dd className="mt-1.5 font-medium text-paper">{cs.tools.join(", ")}</dd>
               </div>
             </dl>
           </Container>
@@ -68,7 +78,7 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
 
         <section className="sticky top-16 z-40 border-b border-line bg-ink/95 backdrop-blur">
           <Container>
-            <nav className="flex gap-6 overflow-x-auto py-4 text-sm">
+            <nav className="flex gap-6 overflow-x-auto py-4 text-sm font-medium">
               {tabs.map((t) => (
                 <a
                   key={t.id}
@@ -84,12 +94,12 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
 
         <Container className="max-w-4xl py-16">
           <article id="overview" className="scroll-mt-32 pb-16">
-            <h2 className="mb-6 text-2xl font-semibold text-paper">Overview</h2>
+            <h2 className="mb-6 text-2xl font-bold text-paper">Overview</h2>
             <Markdown content={cs.overview} />
           </article>
 
           <article id="business-process" className="scroll-mt-32 border-t border-line py-16">
-            <h2 className="mb-6 text-2xl font-semibold text-paper">Business Process Flow</h2>
+            <h2 className="mb-6 text-2xl font-bold text-paper">Business Process Flow</h2>
             <Markdown content={cs.businessProcessFlow.description} />
             <div className="mt-6">
               <MermaidDiagram code={cs.businessProcessFlow.mermaid} />
@@ -97,7 +107,7 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
           </article>
 
           <article id="erd" className="scroll-mt-32 border-t border-line py-16">
-            <h2 className="mb-6 text-2xl font-semibold text-paper">
+            <h2 className="mb-6 text-2xl font-bold text-paper">
               Entity Relationship Diagram (ERD)
             </h2>
             <Markdown content={cs.erd.description} />
@@ -107,17 +117,17 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
           </article>
 
           <article id="technical" className="scroll-mt-32 border-t border-line py-16">
-            <h2 className="mb-6 text-2xl font-semibold text-paper">Technical Documentation</h2>
+            <h2 className="mb-6 text-2xl font-bold text-paper">Technical Documentation</h2>
             <Markdown content={cs.technicalDocumentation} />
           </article>
 
           <article id="testing" className="scroll-mt-32 border-t border-line py-16">
-            <h2 className="mb-6 text-2xl font-semibold text-paper">User Testing</h2>
+            <h2 className="mb-6 text-2xl font-bold text-paper">User Testing</h2>
             <Markdown content={cs.userTesting} />
           </article>
 
           <article id="process" className="scroll-mt-32 border-t border-line py-16">
-            <h2 className="mb-6 text-2xl font-semibold text-paper">Proses Pembuatan</h2>
+            <h2 className="mb-6 text-2xl font-bold text-paper">Proses Pembuatan</h2>
             <Markdown content={cs.developmentProcess} />
           </article>
         </Container>

@@ -8,7 +8,7 @@ export default async function AdminSettingsPage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-semibold text-paper">Pengaturan Situs</h1>
+      <h1 className="mb-8 text-2xl font-bold text-paper">Pengaturan Situs</h1>
       <SettingsForm initial={settings} />
     </div>
   );

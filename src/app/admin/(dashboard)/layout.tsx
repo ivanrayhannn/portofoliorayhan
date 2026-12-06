@@ -13,13 +13,15 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   return (
     <div className="flex min-h-screen bg-ink text-paper">
       <aside className="hidden w-64 shrink-0 border-r border-line p-6 md:block">
-        <p className="mb-8 font-mono text-sm text-accent">Admin Panel</p>
+        <p className="mb-8 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
+          Admin Panel
+        </p>
         <nav className="space-y-1">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-paper-dim transition hover:bg-ink-soft hover:text-paper"
+              className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-paper-dim transition hover:bg-ink-soft hover:text-paper"
             >
               <item.icon size={16} />
               {item.label}

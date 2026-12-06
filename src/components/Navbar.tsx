@@ -18,7 +18,7 @@ export default function Navbar({ name }: { name: string }) {
   return (
     <header className="sticky top-0 z-50 border-b border-line/80 bg-ink/85 backdrop-blur">
       <Container className="flex h-16 items-center justify-between">
-        <Link href="/" className="font-mono text-sm font-semibold tracking-tight text-paper">
+        <Link href="/" className="text-base font-bold tracking-tight text-paper">
           {name}
           <span className="text-accent">.</span>
         </Link>
@@ -28,7 +28,7 @@ export default function Navbar({ name }: { name: string }) {
             <Link
               key={l.href}
               href={l.href}
-              className="text-sm text-paper-dim transition hover:text-paper"
+              className="text-sm font-medium text-paper-dim transition hover:text-paper"
             >
               {l.label}
             </Link>

@@ -8,7 +8,7 @@ export default async function AdminProfilePage() {
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-semibold text-paper">Profil & Resume</h1>
+      <h1 className="mb-8 text-2xl font-bold text-paper">Profil & Resume</h1>
       <ProfileForm initial={profile} />
     </div>
   );

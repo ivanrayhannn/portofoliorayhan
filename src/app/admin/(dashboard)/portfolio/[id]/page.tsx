@@ -8,7 +8,7 @@ export default async function EditCaseStudyPage({ params }: { params: { id: stri
 
   return (
     <div>
-      <h1 className="mb-8 text-2xl font-semibold text-paper">{caseStudy.title}</h1>
+      <h1 className="mb-8 text-2xl font-bold text-paper">{caseStudy.title}</h1>
       <CaseStudyForm initial={caseStudy} />
     </div>
   );

@@ -96,7 +96,7 @@ export default function CaseStudyForm({ initial }: { initial?: CaseStudy }) {
   return (
     <form onSubmit={onSubmit} className="space-y-10 pb-20">
       <section className="space-y-4">
-        <h3 className="font-mono text-sm text-accent">Informasi Umum</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Informasi Umum</h3>
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Judul">
             <TextInput
@@ -147,7 +147,7 @@ export default function CaseStudyForm({ initial }: { initial?: CaseStudy }) {
       </section>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm text-accent">Overview</h3>
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Overview</h3>
         <MarkdownField
           label="Overview"
           value={form.overview}
@@ -157,7 +157,7 @@ export default function CaseStudyForm({ initial }: { initial?: CaseStudy }) {
       </section>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm text-accent">Business Process Flow</h3>
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Business Process Flow</h3>
         <MermaidField
           label="Business Process Flow"
           description={form.businessProcessFlow.description}
@@ -172,7 +172,7 @@ export default function CaseStudyForm({ initial }: { initial?: CaseStudy }) {
       </section>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm text-accent">
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
           Entity Relationship Diagram (ERD)
         </h3>
         <MermaidField
@@ -185,7 +185,7 @@ export default function CaseStudyForm({ initial }: { initial?: CaseStudy }) {
       </section>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm text-accent">Technical Documentation</h3>
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Technical Documentation</h3>
         <MarkdownField
           label="Technical Documentation"
           value={form.technicalDocumentation}
@@ -195,7 +195,7 @@ export default function CaseStudyForm({ initial }: { initial?: CaseStudy }) {
       </section>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm text-accent">User Testing</h3>
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">User Testing</h3>
         <MarkdownField
           label="User Testing"
           value={form.userTesting}
@@ -205,7 +205,7 @@ export default function CaseStudyForm({ initial }: { initial?: CaseStudy }) {
       </section>
 
       <section>
-        <h3 className="mb-4 font-mono text-sm text-accent">Proses Pembuatan</h3>
+        <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.14em] text-accent">Proses Pembuatan</h3>
         <MarkdownField
           label="Development Process"
           value={form.developmentProcess}

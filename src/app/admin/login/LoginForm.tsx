@@ -39,9 +39,9 @@ export default function LoginForm() {
     <div className="w-full max-w-sm rounded-2xl border border-line bg-ink-soft p-8">
       <div className="mb-6 flex items-center gap-2 text-accent">
         <Lock size={18} />
-        <span className="font-mono text-sm">Admin Panel</span>
+        <span className="text-xs font-semibold uppercase tracking-[0.14em]">Admin Panel</span>
       </div>
-      <h1 className="mb-6 text-xl font-semibold text-paper">Masuk untuk mengelola konten</h1>
+      <h1 className="mb-6 text-xl font-bold text-paper">Masuk untuk mengelola konten</h1>
 
       <form onSubmit={onSubmit} className="space-y-4">
         <div>

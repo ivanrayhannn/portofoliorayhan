@@ -75,7 +75,7 @@ export default function ProfileForm({ initial }: { initial: Profile }) {
   return (
     <form onSubmit={onSubmit} className="space-y-10 pb-20">
       <section className="space-y-4">
-        <h3 className="font-mono text-sm text-accent">Informasi Dasar</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Informasi Dasar</h3>
         <div className="grid gap-4 md:grid-cols-2">
           <Field label="Nama Lengkap">
             <TextInput value={form.name} onChange={(e) => set("name", e.target.value)} />
@@ -132,7 +132,7 @@ export default function ProfileForm({ initial }: { initial: Profile }) {
 
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-mono text-sm text-accent">Pengalaman Kerja</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Pengalaman Kerja</h3>
           <button
             type="button"
             onClick={() =>
@@ -224,7 +224,7 @@ export default function ProfileForm({ initial }: { initial: Profile }) {
 
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-mono text-sm text-accent">Pendidikan</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Pendidikan</h3>
           <button
             type="button"
             onClick={() =>
@@ -290,7 +290,7 @@ export default function ProfileForm({ initial }: { initial: Profile }) {
 
       <section>
         <div className="mb-4 flex items-center justify-between">
-          <h3 className="font-mono text-sm text-accent">Sertifikasi</h3>
+          <h3 className="text-xs font-semibold uppercase tracking-[0.14em] text-accent">Sertifikasi</h3>
           <button
             type="button"
             onClick={() =>

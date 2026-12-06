@@ -11,7 +11,7 @@ export default async function AdminPortfolioListPage() {
   return (
     <div>
       <div className="mb-8 flex items-center justify-between">
-        <h1 className="text-2xl font-semibold text-paper">Portofolio / Studi Kasus</h1>
+        <h1 className="text-2xl font-bold text-paper">Portofolio / Studi Kasus</h1>
         <Link
           href="/admin/portfolio/new"
           className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-ink transition hover:bg-accent-soft"

@@ -27,15 +27,17 @@ export default async function Home() {
         {/* Hero */}
         <section className="relative overflow-hidden border-b border-line">
           <div className="pointer-events-none absolute inset-0 bg-grid-fade" aria-hidden />
-          <Container className="relative flex min-h-[80vh] flex-col justify-center py-24">
-            <p className="mb-5 font-mono text-sm text-accent">{profile.title}</p>
-            <h1 className="max-w-3xl text-balance text-4xl font-semibold leading-tight tracking-tight text-paper md:text-6xl">
+          <Container className="relative flex min-h-[70vh] flex-col justify-center py-20 md:py-28">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-accent">
+              {profile.title}
+            </p>
+            <h1 className="max-w-3xl text-balance text-4xl font-bold leading-[1.1] tracking-tight text-paper sm:text-5xl md:text-6xl">
               {settings.heroHeadline}
             </h1>
-            <p className="mt-6 max-w-2xl text-balance text-lg text-paper-dim">
+            <p className="mt-6 max-w-xl text-balance text-base leading-relaxed text-paper-dim md:text-lg">
               {settings.heroSubheadline}
             </p>
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            <div className="mt-10 flex flex-wrap items-center gap-3">
               <Link
                 href="/portfolio"
                 className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-semibold text-ink transition hover:bg-accent-soft"
@@ -53,7 +55,7 @@ export default async function Home() {
                   href={profile.resumeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-paper-dim transition hover:text-paper"
+                  className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-paper-dim transition hover:text-paper"
                 >
                   <Download size={16} /> Unduh CV
                 </a>
@@ -63,26 +65,26 @@ export default async function Home() {
         </section>
 
         {/* About / Summary */}
-        <section id="about" className="border-b border-line py-24">
+        <section id="about" className="border-b border-line py-20 md:py-24">
           <Container>
-            <SectionLabel index="01" title="Tentang Saya" />
+            <SectionLabel eyebrow="Tentang" title="Tentang Saya" />
             <div className="grid gap-10 md:grid-cols-3">
-              <p className="text-balance text-lg leading-relaxed text-paper-dim md:col-span-2">
+              <p className="text-balance text-base leading-relaxed text-paper-dim md:col-span-2 md:text-lg">
                 {profile.summary}
               </p>
               <div className="space-y-3 text-sm text-paper-dim">
                 <div className="flex items-center gap-3">
-                  <MapPin size={16} className="text-accent" /> {profile.location}
+                  <MapPin size={16} className="shrink-0 text-accent" /> {profile.location}
                 </div>
                 <a
                   href={`mailto:${profile.email}`}
-                  className="flex items-center gap-3 hover:text-paper"
+                  className="flex items-center gap-3 transition hover:text-paper"
                 >
-                  <Mail size={16} className="text-accent" /> {profile.email}
+                  <Mail size={16} className="shrink-0 text-accent" /> {profile.email}
                 </a>
                 {profile.phone && (
                   <div className="flex items-center gap-3">
-                    <Phone size={16} className="text-accent" /> {profile.phone}
+                    <Phone size={16} className="shrink-0 text-accent" /> {profile.phone}
                   </div>
                 )}
                 {profile.linkedin && (
@@ -90,9 +92,9 @@ export default async function Home() {
                     href={profile.linkedin}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 hover:text-paper"
+                    className="flex items-center gap-3 transition hover:text-paper"
                   >
-                    <ExternalLink size={16} className="text-accent" /> LinkedIn
+                    <ExternalLink size={16} className="shrink-0 text-accent" /> LinkedIn
                   </a>
                 )}
                 {profile.github && (
@@ -100,16 +102,16 @@ export default async function Home() {
                     href={profile.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center gap-3 hover:text-paper"
+                    className="flex items-center gap-3 transition hover:text-paper"
                   >
-                    <ExternalLink size={16} className="text-accent" /> GitHub
+                    <ExternalLink size={16} className="shrink-0 text-accent" /> GitHub
                   </a>
                 )}
               </div>
             </div>
 
             {/* Skills */}
-            <div className="mt-14 flex flex-wrap gap-2">
+            <div className="mt-12 flex flex-wrap gap-2">
               {profile.skills.map((skill) => (
                 <span
                   key={skill}
@@ -123,22 +125,22 @@ export default async function Home() {
         </section>
 
         {/* Experience */}
-        <section id="experience" className="border-b border-line py-24">
+        <section id="experience" className="border-b border-line py-20 md:py-24">
           <Container>
-            <SectionLabel index="02" title="Pengalaman Kerja" />
-            <div className="space-y-10">
+            <SectionLabel eyebrow="Pengalaman" title="Pengalaman Kerja" />
+            <div className="space-y-12">
               {profile.experience.map((exp) => (
-                <div key={exp.id} className="grid gap-2 md:grid-cols-[220px_1fr]">
+                <div key={exp.id} className="grid gap-2 md:grid-cols-[200px_1fr] md:gap-8">
                   <div>
-                    <p className="font-mono text-sm text-accent">
+                    <p className="text-sm font-semibold text-accent">
                       {exp.startDate} — {exp.endDate}
                     </p>
-                    <p className="text-sm text-paper-dim">{exp.location}</p>
+                    <p className="mt-0.5 text-sm text-paper-dim">{exp.location}</p>
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-paper">{exp.role}</h3>
+                    <h3 className="text-lg font-bold text-paper">{exp.role}</h3>
                     <p className="mb-3 text-sm text-paper-dim">{exp.company}</p>
-                    <ul className="list-inside list-disc space-y-1.5 text-paper-dim">
+                    <ul className="list-inside list-disc space-y-1.5 text-sm leading-relaxed text-paper-dim">
                       {exp.bullets.map((b, i) => (
                         <li key={i}>{b}</li>
                       ))}
@@ -150,16 +152,20 @@ export default async function Home() {
 
             {profile.education.length > 0 && (
               <div className="mt-16">
-                <h3 className="mb-6 font-mono text-sm text-paper-dim">Pendidikan</h3>
+                <h3 className="mb-6 text-xs font-semibold uppercase tracking-[0.14em] text-paper-dim">
+                  Pendidikan
+                </h3>
                 <div className="space-y-6">
                   {profile.education.map((edu) => (
-                    <div key={edu.id} className="grid gap-1 md:grid-cols-[220px_1fr]">
+                    <div key={edu.id} className="grid gap-1 md:grid-cols-[200px_1fr] md:gap-8">
                       <p className="text-sm text-paper-dim">{edu.period}</p>
                       <div>
-                        <h4 className="font-semibold text-paper">{edu.school}</h4>
+                        <h4 className="font-bold text-paper">{edu.school}</h4>
                         <p className="text-sm text-paper-dim">{edu.degree}</p>
                         {edu.description && (
-                          <p className="mt-1 text-sm text-paper-dim">{edu.description}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-paper-dim">
+                            {edu.description}
+                          </p>
                         )}
                       </div>
                     </div>
@@ -170,14 +176,17 @@ export default async function Home() {
 
             {profile.certifications.length > 0 && (
               <div className="mt-12">
-                <h3 className="mb-6 font-mono text-sm text-paper-dim">Sertifikasi</h3>
+                <h3 className="mb-6 text-xs font-semibold uppercase tracking-[0.14em] text-paper-dim">
+                  Sertifikasi
+                </h3>
                 <div className="flex flex-wrap gap-3">
                   {profile.certifications.map((cert) => (
                     <div
                       key={cert.id}
                       className="rounded-lg border border-line px-4 py-2 text-sm text-paper-dim"
                     >
-                      <span className="text-paper">{cert.name}</span> — {cert.issuer} ({cert.year})
+                      <span className="font-semibold text-paper">{cert.name}</span> —{" "}
+                      {cert.issuer} ({cert.year})
                     </div>
                   ))}
                 </div>
@@ -187,30 +196,32 @@ export default async function Home() {
         </section>
 
         {/* Featured Portfolio */}
-        <section className="border-b border-line py-24">
+        <section className="border-b border-line py-20 md:py-24">
           <Container>
-            <SectionLabel index="03" title="Studi Kasus Portofolio" />
+            <SectionLabel eyebrow="Portofolio" title="Studi Kasus Portofolio" />
             <div className="grid gap-6 md:grid-cols-2">
               {caseStudies.map((cs) => (
                 <Link
                   key={cs.id}
                   href={`/portfolio/${cs.slug}`}
-                  className="group rounded-2xl border border-line bg-ink-soft p-8 transition hover:border-accent"
+                  className="group flex flex-col rounded-2xl border border-line bg-ink-soft p-8 transition hover:border-accent"
                 >
-                  <p className="mb-3 font-mono text-xs uppercase tracking-wider text-accent">
+                  <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-accent">
                     {cs.category}
                   </p>
-                  <h3 className="text-xl font-semibold text-paper">{cs.title}</h3>
+                  <h3 className="text-xl font-bold text-paper">{cs.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-paper-dim">{cs.subtitle}</p>
                   <div className="mt-6 flex flex-wrap gap-2">
                     {cs.tools.slice(0, 4).map((t) => (
-                      <span key={t} className="text-xs text-paper-dim/70">
+                      <span
+                        key={t}
+                        className="rounded-full border border-line px-3 py-1 text-xs text-paper-dim"
+                      >
                         {t}
-                        {" · "}
                       </span>
                     ))}
                   </div>
-                  <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-paper group-hover:text-accent">
+                  <span className="mt-6 inline-flex items-center gap-1 text-sm font-semibold text-paper transition group-hover:text-accent">
                     Lihat detail <ArrowUpRight size={14} />
                   </span>
                 </Link>
@@ -223,11 +234,11 @@ export default async function Home() {
         </section>
 
         {/* Contact */}
-        <section id="contact" className="py-24">
+        <section id="contact" className="py-20 md:py-24">
           <Container>
-            <SectionLabel index="04" title="Hubungi Saya" />
+            <SectionLabel eyebrow="Kontak" title="Hubungi Saya" />
             <div className="rounded-2xl border border-line bg-ink-soft p-10 text-center md:p-16">
-              <h3 className="text-2xl font-semibold text-paper md:text-3xl">
+              <h3 className="text-2xl font-bold text-paper md:text-3xl">
                 Tertarik berdiskusi soal proyek atau peluang kerja sama?
               </h3>
               <p className="mx-auto mt-4 max-w-xl text-paper-dim">

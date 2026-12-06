@@ -24,7 +24,7 @@ export default function MermaidDiagram({ code }: { code: string }) {
           lineColor: "#9c9ca4",
           secondaryColor: "#131317",
           tertiaryColor: "#131317",
-          fontFamily: "var(--font-geist-sans), sans-serif",
+          fontFamily: "var(--font-sans), ui-sans-serif, system-ui, sans-serif",
         },
         securityLevel: "strict",
       });
